@@ -41,9 +41,9 @@ public class CloudStoreSync {
 
     private CloudStoreSync(Provider provider, String endpointUrl, String authToken, String storeKey) {
         this.provider = provider;
-        this.endpointUrl = endpointUrl == null ? "" : trimTrailingSlash(endpointUrl.trim());
-        this.authToken = authToken == null ? "" : authToken.trim();
-        this.storeKey = storeKey == null ? "" : storeKey.trim();
+        this.endpointUrl = trimTrailingSlash(cleanEnv(endpointUrl));
+        this.authToken = cleanEnv(authToken);
+        this.storeKey = cleanEnv(storeKey);
 
         if (provider == Provider.LOCAL_ONLY) {
             this.http = null;
@@ -237,6 +237,18 @@ public class CloudStoreSync {
             return base + "?auth=" + URLEncoder.encode(authToken, StandardCharsets.UTF_8);
         }
         return base;
+    }
+
+    private static String cleanEnv(String s) {
+        if (s == null) return "";
+        String t = s.trim();
+        if (t.length() >= 2) {
+            char first = t.charAt(0), last = t.charAt(t.length() - 1);
+            if ((first == '"' && last == '"') || (first == '\'' && last == '\'')) {
+                t = t.substring(1, t.length() - 1).trim();
+            }
+        }
+        return t;
     }
 
     private static String trimTrailingSlash(String s) {

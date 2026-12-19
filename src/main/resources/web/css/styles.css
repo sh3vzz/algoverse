@@ -122,6 +122,10 @@ body.compact-hud #top-hud {
   padding: 0 12px;
 }
 
+body.no-hud #top-hud {
+  display: none;
+}
+
 .hud-left, .hud-right {
   display: flex;
   align-items: center;
