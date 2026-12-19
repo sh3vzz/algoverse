@@ -21,9 +21,9 @@ COPY --from=build /app/src/main/resources/web ./src/main/resources/web
 
 RUN mkdir -p /app/data && chmod 777 /app/data
 
-ENV PORT=8080
+ENV PORT=7860
 ENV DATA_DIR=/app/data
 
-EXPOSE 8080 7860 10000
+EXPOSE 7860 8080 10000
 
-CMD ["sh", "-c", "exec java -Xmx384m -cp out com.algoverse.Main ${PORT:-8080}"]
+CMD ["sh", "-c", "exec java -Xmx384m -cp out com.algoverse.Main ${PORT:-7860}"]

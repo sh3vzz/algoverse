@@ -1,3 +1,13 @@
+---
+title: AlgoVerse Backend
+emoji: 🚀
+colorFrom: blue
+colorTo: indigo
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # AlgoVerse — 3D Cosmic Algorithmic Puzzle Arena
 
 Pure Java 17+ zero-dependency web application for a **Data Structures & Algorithms (DSA)** course assignment implementing **Questions #1 to #30 (pages 32–39)** from *Algorithmic Puzzles* by Anany & Maria Levitin (2011).
