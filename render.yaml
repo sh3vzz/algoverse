@@ -10,9 +10,9 @@ services:
         value: "10000"
       - key: DATA_DIR
         value: /app/data
-      - key: UPSTASH_REDIS_REST_URL
+      - key: https://concrete-ferret-155048.upstash.io
         sync: false
-      - key: UPSTASH_REDIS_REST_TOKEN
+      - key: ********
         sync: false
       - key: CLOUD_STORE_KEY
         value: algoverse:store:v1
