@@ -8,4 +8,4 @@
  *   or:
  *     window.ALGOVERSE_API_BASE = 'https://yourname-algoverse.hf.space';
  */
-window.ALGOVERSE_API_BASE = window.ALGOVERSE_API_BASE || '';
+window.ALGOVERSE_API_BASE = 'https://algoverse-backend.onrender.com';
