@@ -90,19 +90,50 @@
     function openRoomStream(code, onState, onError) {
         const token = encodeURIComponent(getToken());
         const url = getApiBase() + '/api/rooms/' + encodeURIComponent(code) + '/events?token=' + token;
-        const es = new EventSource(url);
-        es.addEventListener('room_state', function (evt) {
-            try {
-                const payload = JSON.parse(evt.data);
-                if (onState) onState(payload);
-            } catch (e) {
-                console.warn('Malformed SSE room_state', e);
-            }
-        });
-        es.onerror = function (err) {
-            if (onError) onError(err);
+        let closed = false;
+        let pollTimer = null;
+        let es = null;
+
+        const startPolling = () => {
+            if (closed || pollTimer) return;
+            if (es) { try { es.close(); } catch (e) {} es = null; }
+            pollTimer = setInterval(async () => {
+                if (closed) return;
+                try {
+                    const res = await request('GET', '/api/rooms/' + encodeURIComponent(code));
+                    if (res && res.room && onState && !closed) onState(res.room);
+                } catch (err) {
+                    if (onError) onError(err);
+                }
+            }, 2000);
         };
-        return es;
+
+        if (typeof EventSource !== 'undefined') {
+            es = new EventSource(url);
+            es.addEventListener('room_state', function (evt) {
+                try {
+                    const payload = JSON.parse(evt.data);
+                    if (onState && !closed) onState(payload);
+                } catch (e) {
+                    console.warn('Malformed SSE room_state', e);
+                }
+            });
+            es.onerror = function (err) {
+                if (onError) onError(err);
+                // Seamless fallback to 2s polling on serverless hosts (e.g. Vercel)
+                startPolling();
+            };
+        } else {
+            startPolling();
+        }
+
+        return {
+            close: function () {
+                closed = true;
+                if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+                if (es) { try { es.close(); } catch (e) {} es = null; }
+            }
+        };
     }
 
     global.AlgoApi = {

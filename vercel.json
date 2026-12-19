@@ -1,6 +1,9 @@
 {
   "buildCommand": "",
   "outputDirectory": "src/main/resources/web",
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index" }
+  ],
   "headers": [
     {
       "source": "/js/config.js",
