@@ -1,0 +1,8 @@
+out/
+out_test/
+data/
+.git/
+.idea/
+src/test/
+*.log
+sources.txt

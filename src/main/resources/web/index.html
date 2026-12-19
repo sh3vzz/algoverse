@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="aether" data-mode="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>AlgoVerse — 3D Cosmic Algorithmic Puzzle Arena</title>
+    <link rel="stylesheet" href="css/themes.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/puzzles.css">
+</head>
+<body class="no-hud">
+    <!-- Fullscreen 3D Cosmic Background & Overlay -->
+    <div id="bg-3d" aria-hidden="true">
+        <canvas id="bg-webgl"></canvas>
+        <canvas id="bg-3d-overlay"></canvas>
+    </div>
+    <div class="scanline-overlay" aria-hidden="true"></div>
+
+    <!-- Top Persistent Holographic HUD -->
+    <header id="top-hud">
+        <div class="hud-left">
+            <!-- Top-Left Profile Icon (Hover on Desktop + Tap on Mobile) -->
+            <div class="profile-menu-wrap" id="profile-menu-wrap">
+                <button type="button" class="avatar-trigger" id="profile-trigger-btn" aria-haspopup="true" aria-label="Account menu">
+                    <span class="avatar-ring" id="hud-avatar-ring"></span>
+                    <span class="lvl-chip" id="hud-lvl-chip">L1</span>
+                    <span class="avatar-meta">
+                        <strong id="hud-username">Operative</strong>
+                        <small id="hud-xp-text">0 XP</small>
+                    </span>
+                </button>
+                <nav class="profile-dropdown" aria-label="Profile options">
+                    <button type="button" class="dropdown-item" data-nav="slide-settings">
+                        <span>Settings &amp; 3D Themes</span><span class="badge">UI</span>
+                    </button>
+                    <button type="button" class="dropdown-item" data-nav="slide-linked">
+                        <span>Linked Accounts</span><span class="badge">SIM</span>
+                    </button>
+                    <button type="button" class="dropdown-item" data-nav="slide-profile">
+                        <span>Open Profile</span><span class="badge">XP</span>
+                    </button>
+                    <button type="button" class="dropdown-item" data-nav="slide-dsa">
+                        <span>DSA Telemetry</span><span class="badge">O(n)</span>
+                    </button>
+                    <button type="button" class="dropdown-item" id="btn-logout">
+                        <span>Sign Out</span><span class="badge hard">EXIT</span>
+                    </button>
+                </nav>
+            </div>
+
+            <button type="button" class="brand-btn" id="btn-hud-home" title="Return to Command Hub">
+                <span class="brand-dot"></span>
+                <span>ALGOVerse</span>
+            </button>
+        </div>
+
+        <div class="hud-center">
+            <div class="now-playing-pill" title="Current Procedural Audio Track">
+                <div class="eq-bars" id="hud-eq-bars"><span></span><span></span><span></span></div>
+                <span id="audio-track-label">Aether Drift (Hub Ambient)</span>
+            </div>
+        </div>
+
+        <div class="hud-right">
+            <!-- Top-Right Expandable Playing Limit Button -->
+            <div class="hud-expand-wrap">
+                <button type="button" class="hud-btn" id="btn-hud-limits" aria-label="Playing Limit" title="Playing Limit">
+                    <span class="lbl-text">Playing Limit</span>
+                    <span class="hud-pill mono" id="hud-limits-pill">10/10</span>
+                </button>
+                <div class="hud-popover hidden" id="popover-limits">
+                    <div id="popover-limits-body"></div>
+                </div>
+            </div>
+
+            <!-- Top-Right Expandable Scoreboard Button -->
+            <div class="hud-expand-wrap">
+                <button type="button" class="hud-btn" id="btn-hud-scoreboard" aria-label="Scoreboard" title="Scoreboard">
+                    <span class="lbl-text">Scoreboard</span>
+                    <span class="hud-pill mono" id="hud-score-pill">#-</span>
+                </button>
+                <div class="hud-popover wide hidden" id="popover-scoreboard">
+                    <div id="popover-scoreboard-body"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Right-Edge Friends Slide Dock -->
+    <button type="button" class="friends-dock-tab" id="friends-dock-tab" style="display:none;" title="Open Friends & Operative Search">
+        FRIENDS &amp; SEARCH
+    </button>
+
+    <!-- Main Multi-Slide Stage -->
+    <main id="stage">
+        <!-- SLIDE 1: Auth (Login / Register) -->
+        <section id="slide-auth" class="slide active">
+            <div class="auth-shell">
+                <div class="holo-panel panel-pad auth-hero">
+                    <span class="badge">LEVITIN ALGORITHMIC PUZZLES · #1–#30 (PP. 32–39)</span>
+                    <h1>ALGOVerse Nexus</h1>
+                    <p class="subtitle">
+                        Command 30 classic algorithmic puzzles in a minimalist NASA-punk 3D arena.
+                        Train Solo with adaptive telemetry, or race non-friend operatives in real-time Multiplayer Rooms.
+                    </p>
+                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:18px;">
+                        <div class="stat-tile"><div class="val">30</div><div class="lbl">Algorithmic Puzzles</div></div>
+                        <div class="stat-tile"><div class="val">12</div><div class="lbl">Custom DSA Engines</div></div>
+                        <div class="stat-tile"><div class="val">32</div><div class="lbl">Audio Soundtracks</div></div>
+                        <div class="stat-tile"><div class="val">6x2</div><div class="lbl">3D Light/Dark Themes</div></div>
+                    </div>
+                </div>
+
+                <div class="holo-panel panel-pad">
+                    <div class="tab-row">
+                        <button type="button" class="tab-btn active" id="auth-tab-login">Sign In</button>
+                        <button type="button" class="tab-btn" id="auth-tab-register">Create Permanent Account</button>
+                    </div>
+                    <form id="auth-form" class="form-stack">
+                        <div class="form-row">
+                            <label for="auth-username">Callsign (Username or ID for login)</label>
+                            <input type="text" id="auth-username" class="input" required minlength="3" maxlength="20" autocomplete="username" placeholder="e.g. euler_pilot">
+                        </div>
+                        <div class="form-row">
+                            <label for="auth-password">Passkey</label>
+                            <input type="password" id="auth-password" class="input" required minlength="6" maxlength="64" autocomplete="current-password" placeholder="Minimum 6 characters">
+                        </div>
+                        <label class="checkbox-row">
+                            <input type="checkbox" id="auth-remember" checked>
+                            <span>Stay signed in on this browser (uncheck to run multiple accounts in separate tabs)</span>
+                        </label>
+                        <div id="auth-error" style="color:var(--danger);font-size:0.84rem;min-height:18px;"></div>
+                        <button type="submit" class="btn btn-primary" id="auth-submit-btn">Launch Into Nexus</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 2: Command Hub (Solo vs Multiplayer Choice) -->
+        <section id="slide-hub" class="slide">
+            <div class="slide-header">
+                <div class="slide-title-group">
+                    <span class="badge">MISSION CONTROL HUB</span>
+                    <h2>Select Mission Mode</h2>
+                    <p class="subtitle">Practice any of Levitin's 30 puzzles Solo or compete against random operatives in synchronized Rooms.</p>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button type="button" class="btn" id="hub-open-friends-btn">Friends &amp; Search</button>
+                    <button type="button" class="btn" id="hub-open-leaderboard-btn">Global Leaderboard</button>
+                </div>
+            </div>
+
+            <div class="hub-grid">
+                <div class="holo-panel panel-pad mode-card tilt-card" id="hub-card-solo">
+                    <div class="mode-icon">30</div>
+                    <h3>Solo Practice Arena</h3>
+                    <p class="subtitle" style="margin:6px 0 14px;">
+                        Master all 30 puzzles (Easy #1–#10, Medium #11–#20, Hard #21–#30). Includes tutorials, 3 free hints,
+                        save &amp; resume checkpoints, animated solutions, and speed-ranked XP rewards.
+                    </p>
+                    <button type="button" class="btn btn-primary" id="btn-choose-solo">Enter Solo Mode</button>
+                </div>
+
+                <div class="holo-panel panel-pad mode-card tilt-card" id="hub-card-mp">
+                    <div class="mode-icon" style="border-color:var(--accent-2);color:var(--accent-2);background:var(--accent-2-soft);">VS</div>
+                    <h3>Multiplayer Competitive Room</h3>
+                    <p class="subtitle" style="margin:6px 0 14px;">
+                        Join any random non-friend's room by code or configure your own room with custom difficulty,
+                        validity duration, target wins, live leader sidebar, skip queue, and celebration podium.
+                    </p>
+                    <button type="button" class="btn btn-accent2" id="btn-choose-mp">Enter Competitive Arena</button>
+                </div>
+            </div>
+
+            <div class="hub-stats-strip" id="hub-stats-strip"></div>
+        </section>
+
+        <!-- SLIDE 3: Solo Puzzle Selector (3D Grid & Orbital Carousel) -->
+        <section id="slide-solo" class="slide">
+            <div class="slide-header">
+                <div class="slide-title-group">
+                    <button type="button" class="btn btn-sm" data-back="slide-hub">&larr; Command Hub</button>
+                    <h2 style="margin-top:6px;">30 Algorithmic Puzzles</h2>
+                    <p class="subtitle">Anany &amp; Maria Levitin · Questions #1 to #30 (Pages 32–39)</p>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button type="button" class="btn btn-sm active" id="solo-view-grid-btn">Holo Grid</button>
+                    <button type="button" class="btn btn-sm" id="solo-view-carousel-btn">3D Orbital Carousel</button>
+                </div>
+            </div>
+
+            <div class="holo-panel filter-bar">
+                <div class="chip-group" id="solo-diff-chips">
+                    <button type="button" class="chip active" data-diff="ALL">All (30)</button>
+                    <button type="button" class="chip" data-diff="EASY">Easy (#1–10)</button>
+                    <button type="button" class="chip" data-diff="MEDIUM">Medium (#11–20)</button>
+                    <button type="button" class="chip" data-diff="HARD">Hard (#21–30)</button>
+                    <button type="button" class="chip" data-diff="SOLVED">Solved</button>
+                    <button type="button" class="chip" data-diff="SAVED">In Progress</button>
+                </div>
+                <input type="search" id="solo-search-input" class="input" style="max-width:260px;" placeholder="Filter by title, #id, or DSA tag...">
+            </div>
+
+            <div id="solo-puzzle-grid" class="puzzle-grid"></div>
+
+            <div id="solo-carousel-wrap" class="hidden">
+                <div class="carousel-stage">
+                    <div class="carousel-ring" id="solo-carousel-ring"></div>
+                </div>
+                <div class="carousel-controls">
+                    <button type="button" class="btn" id="carousel-prev-btn">&larr; Rotate Left</button>
+                    <span class="mono" id="carousel-label" style="min-width:180px;text-align:center;">Puzzle #1</span>
+                    <button type="button" class="btn" id="carousel-next-btn">Rotate Right &rarr;</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 4: Puzzle Briefing (Tutorial, Hints, Start/Resume/Replay, Puzzle Leaderboard) -->
+        <section id="slide-briefing" class="slide">
+            <div class="slide-header">
+                <div class="slide-title-group">
+                    <button type="button" class="btn btn-sm" data-back="slide-solo">&larr; All Puzzles</button>
+                    <h2 id="briefing-title" style="margin-top:6px;">Puzzle #1</h2>
+                    <p class="subtitle" id="briefing-meta"></p>
+                </div>
+                <div id="briefing-actions" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
+            </div>
+
+            <div class="two-col">
+                <div class="holo-panel panel-pad">
+                    <span class="badge">MISSION BRIEFING &amp; TUTORIAL</span>
+                    <p id="briefing-statement" style="margin:10px 0;line-height:1.55;"></p>
+                    <div class="puzzle-prompt-box" id="briefing-tutorial"></div>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+                        <button type="button" class="btn btn-sm" id="briefing-solution-btn">View Algorithm Solution &amp; Complexity</button>
+                    </div>
+                </div>
+
+                <div class="holo-panel panel-pad">
+                    <span class="badge">PUZZLE TELEMETRY &amp; LEADERBOARD</span>
+                    <div id="briefing-personal-stats" class="list-stack" style="margin:10px 0;"></div>
+                    <h4 style="margin:12px 0 6px;">Top Operatives on This Puzzle</h4>
+                    <div id="briefing-leaderboard" class="list-stack"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 5: Solo Active Play -->
+        <section id="slide-play" class="slide">
+            <div class="play-toolbar holo-panel">
+                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                    <button type="button" class="btn btn-sm" id="solo-save-exit-btn">Save &amp; Pause</button>
+                    <strong id="solo-play-title">Puzzle</strong>
+                    <span class="badge" id="solo-play-diff">EASY</span>
+                </div>
+                <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+                    <span class="timer-pill" id="solo-timer">00:00</span>
+                    <span class="badge mono" id="solo-moves">Moves: 0</span>
+                    <button type="button" class="btn btn-sm btn-accent2" id="solo-hint-btn">Hints (3 Free)</button>
+                </div>
+            </div>
+
+            <div class="nudge-banner hidden" id="solo-nudge-banner">
+                <span>Taking longer than baseline telemetry? Unlock a strategic hint to stay on pace.</span>
+                <button type="button" class="btn btn-sm btn-accent2" id="solo-nudge-open-btn">Get Hint</button>
+            </div>
+
+            <div class="hint-drawer hidden" id="solo-hint-drawer"></div>
+
+            <div class="holo-panel puzzle-shell" id="solo-puzzle-mount"></div>
+        </section>
+
+        <!-- SLIDE 6: Multiplayer Hub (Join Random Room / Create Room) -->
+        <section id="slide-mp-hub" class="slide">
+            <div class="slide-header">
+                <div class="slide-title-group">
+                    <button type="button" class="btn btn-sm" data-back="slide-hub">&larr; Command Hub</button>
+                    <h2 style="margin-top:6px;">Competitive Multiplayer Arena</h2>
+                    <p class="subtitle">Join a non-friend operative's room by code or configure your own synchronized match.</p>
+                </div>
+                <button type="button" class="btn btn-sm" id="mp-refresh-open-btn">Refresh Open Rooms</button>
+            </div>
+
+            <div class="two-col">
+                <div class="holo-panel panel-pad">
+                    <span class="badge">JOIN RANDOM OPERATIVE ROOM</span>
+                    <h3 style="margin:8px 0;">Enter Room Code</h3>
+                    <p class="subtitle" style="margin-bottom:10px;">Competitive matching strictly pairs non-friends and locks once started.</p>
+                    <div style="display:flex;gap:8px;">
+                        <input type="text" id="mp-join-code" class="input mono" maxlength="10" placeholder="e.g. X7K9Q2" style="text-transform:uppercase;">
+                        <button type="button" class="btn btn-primary" id="mp-join-btn">Join Room</button>
+                    </div>
+                    <h4 style="margin:16px 0 8px;">Public Non-Friend Rooms</h4>
+                    <div id="mp-open-rooms" class="list-stack"></div>
+                </div>
+
+                <div class="holo-panel panel-pad">
+                    <span class="badge">CREATE COMPETITIVE ROOM</span>
+                    <form id="mp-create-form" class="form-stack" style="margin-top:10px;">
+                        <div class="form-row">
+                            <label for="mp-room-name">Room Name</label>
+                            <input type="text" id="mp-room-name" class="input" required maxlength="36" value="Orbital Sprint">
+                        </div>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                            <div class="form-row">
+                                <label for="mp-sel-mode">Puzzle Selection</label>
+                                <select id="mp-sel-mode">
+                                    <option value="RANDOM">Random by Difficulty</option>
+                                    <option value="CUSTOM">Choose Specific Puzzles</option>
+                                </select>
+                            </div>
+                            <div class="form-row">
+                                <label for="mp-diff-filter">Difficulty Level</label>
+                                <select id="mp-diff-filter">
+                                    <option value="MIXED">Mixed (#1–30)</option>
+                                    <option value="EASY">Easy (#1–10)</option>
+                                    <option value="MEDIUM">Medium (#11–20)</option>
+                                    <option value="HARD">Hard (#21–30)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
+                            <div class="form-row">
+                                <label for="mp-win-count">Puzzles to Win</label>
+                                <input type="number" id="mp-win-count" class="input" min="1" max="10" value="3">
+                            </div>
+                            <div class="form-row">
+                                <label for="mp-max-players">Max Players</label>
+                                <input type="number" id="mp-max-players" class="input" min="2" max="8" value="4">
+                            </div>
+                            <div class="form-row">
+                                <label for="mp-validity-min">Validity (min)</label>
+                                <input type="number" id="mp-validity-min" class="input" min="5" max="60" value="15">
+                            </div>
+                        </div>
+                        <div id="mp-custom-picker-wrap" class="hidden">
+                            <label style="font-size:0.82rem;color:var(--ink-secondary);">Select Puzzles for Match:</label>
+                            <div id="mp-custom-picker" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;max-height:150px;overflow-y:auto;"></div>
+                        </div>
+                        <div style="display:flex;gap:14px;flex-wrap:wrap;">
+                            <label class="checkbox-row"><input type="checkbox" id="mp-public" checked><span>Publicly listed</span></label>
+                            <label class="checkbox-row"><input type="checkbox" id="mp-allow-hints" checked><span>Allow hints</span></label>
+                        </div>
+                        <button type="submit" class="btn btn-accent2">Create &amp; Open Lobby</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 7: Multiplayer Lobby -->
+        <section id="slide-mp-lobby" class="slide">
+            <div class="slide-header">
+                <div class="slide-title-group">
+                    <span class="badge">COMPETITIVE ROOM LOBBY</span>
+                    <h2 id="lobby-title">Room</h2>
+                    <p class="subtitle" id="lobby-meta"></p>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button type="button" class="btn btn-sm" id="lobby-copy-code-btn">Copy Code</button>
+                    <button type="button" class="btn btn-sm" id="lobby-ready-btn">Toggle Ready</button>
+                    <button type="button" class="btn btn-primary btn-sm hidden" id="lobby-start-btn">Start Match (Locks Joining)</button>
+                    <button type="button" class="btn btn-danger btn-sm" id="lobby-leave-btn">Leave Room</button>
+                </div>
+            </div>
+
+            <div class="two-col">
+                <div class="holo-panel panel-pad">
+                    <h4>Connected Operatives</h4>
+                    <div id="lobby-players" class="list-stack" style="margin-top:10px;"></div>
+                    <h4 style="margin-top:16px;">Match Puzzle Lineup</h4>
+                    <div id="lobby-puzzles" class="list-stack" style="margin-top:8px;"></div>
+                </div>
+                <div class="holo-panel panel-pad">
+                    <h4>Lobby Comms</h4>
+                    <div id="lobby-chat-box" class="chat-box" style="margin-top:8px;"></div>
+                    <form id="lobby-chat-form" style="display:flex;gap:8px;margin-top:8px;">
+                        <input type="text" id="lobby-chat-input" class="input" maxlength="160" placeholder="Send tactical message...">
+                        <button type="submit" class="btn btn-sm">Send</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 8: Multiplayer Active Match -->
+        <section id="slide-mp-play" class="slide">
+            <div class="play-toolbar holo-panel">
+                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                    <strong id="mp-play-room-name">Competitive Match</strong>
+                    <span class="badge mono" id="mp-play-code">CODE</span>
+                    <span class="timer-pill" id="mp-room-timer">00:00</span>
+                </div>
+                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                    <button type="button" class="btn btn-sm btn-accent2" id="mp-hint-btn">Hint</button>
+                    <button type="button" class="btn btn-sm" id="mp-skip-btn" title="Move uncompleted puzzle to end of queue">Skip Puzzle</button>
+                    <button type="button" class="btn btn-sm btn-danger" id="mp-withdraw-btn">Withdraw (-250 XP)</button>
+                </div>
+            </div>
+
+            <div class="queue-strip" id="mp-queue-strip"></div>
+            <div class="hint-drawer hidden" id="mp-hint-drawer"></div>
+
+            <div class="mp-play-layout">
+                <div class="holo-panel puzzle-shell" id="mp-puzzle-mount"></div>
+
+                <aside class="mp-sidebar">
+                    <div class="leader-banner" id="mp-leader-banner">
+                        <span class="badge">LEADING OPERATIVE</span>
+                        <strong id="mp-leader-name" style="display:block;margin-top:4px;">Calculating...</strong>
+                        <small id="mp-leader-stats" style="color:var(--ink-secondary);"></small>
+                    </div>
+                    <div class="holo-panel panel-pad">
+                        <h4 style="margin-bottom:8px;">Live Standings</h4>
+                        <div id="mp-standings-list" class="list-stack"></div>
+                    </div>
+                    <div class="holo-panel panel-pad">
+                        <h4 style="margin-bottom:6px;">Arena Comms</h4>
+                        <div id="mp-play-chat" class="chat-box"></div>
+                        <form id="mp-play-chat-form" style="display:flex;gap:6px;margin-top:6px;">
+                            <input type="text" id="mp-play-chat-input" class="input" maxlength="140" placeholder="Ping arena...">
+                            <button type="submit" class="btn btn-sm">Send</button>
+                        </form>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- SLIDE 9: Settings & 3D Themes -->
+        <section id="slide-settings" class="slide">
+            <div class="slide-header">
+                <div class="slide-title-group">
+                    <button type="button" class="btn btn-sm" data-back="slide-hub">&larr; Command Hub</button>
+                    <h2 style="margin-top:6px;">Settings &amp; 3D Interface Themes</h2>
+                    <p class="subtitle">Audio synthesis, 3D orbital sensitivity, graphics quality, NASA-punk themes &amp; accessibility.</p>
+                </div>
+                <button type="button" class="btn btn-primary" id="settings-save-btn">Save Settings</button>
+            </div>
+            <div id="settings-mount" class="settings-grid"></div>
+        </section>
+
+        <!-- SLIDE 10: Linked Accounts (Simulated) -->
+        <section id="slide-linked" class="slide">
+            <div class="slide-header">
+                <div class="slide-title-group">
+                    <button type="button" class="btn btn-sm" data-back="slide-hub">&larr; Command Hub</button>
+                    <h2 style="margin-top:6px;">Linked External Accounts</h2>
+                    <p class="subtitle">Simulated social/developer bindings displayed on your public profile.</p>
+                </div>
+                <span class="badge medium">SIMULATED DEMO FEATURE</span>
+            </div>
+            <div id="linked-mount" class="two-col"></div>
+        </section>
+
+        <!-- SLIDE 11: User Profile -->
+        <section id="slide-profile" class="slide">
+            <div class="slide-header">
+                <div class="slide-title-group">
+                    <button type="button" class="btn btn-sm" data-back="slide-hub">&larr; Command Hub</button>
+                    <h2 style="margin-top:6px;">Operative Dossier</h2>
+                </div>
+            </div>
+            <div id="profile-mount"></div>
+        </section>
+
+        <!-- SLIDE 12: Friends & Operative Profile Search -->
+        <section id="slide-friends" class="slide">
+            <div class="slide-header">
+                <div class="slide-title-group">
+                    <button type="button" class="btn btn-sm" data-back="slide-hub">&larr; Command Hub</button>
+                    <h2 style="margin-top:6px;">Friends &amp; Operative Directory</h2>
+                    <p class="subtitle">Add friends by ID/username or inspect any random operative's public dossier via Trie prefix search.</p>
+                </div>
+            </div>
+            <div id="friends-mount" class="two-col"></div>
+        </section>
+
+        <!-- SLIDE 13: Scoreboard & Leaderboards -->
+        <section id="slide-leaderboard" class="slide">
+            <div class="slide-header">
+                <div class="slide-title-group">
+                    <button type="button" class="btn btn-sm" data-back="slide-hub">&larr; Command Hub</button>
+                    <h2 style="margin-top:6px;">Scoreboard &amp; Global Leaderboards</h2>
+                    <p class="subtitle">Click any username to open their public profile. Powered by custom AVL Tree &amp; MergeSort.</p>
+                </div>
+            </div>
+            <div id="leaderboard-mount" class="two-col"></div>
+        </section>
+
+        <!-- SLIDE 14: DSA Telemetry Inspector -->
+        <section id="slide-dsa" class="slide">
+            <div class="slide-header">
+                <div class="slide-title-group">
+                    <button type="button" class="btn btn-sm" data-back="slide-hub">&larr; Command Hub</button>
+                    <h2 style="margin-top:6px;">DSA Engine Telemetry</h2>
+                    <p class="subtitle">Live metrics from the 12 zero-dependency custom data structures powering AlgoVerse.</p>
+                </div>
+                <button type="button" class="btn btn-sm" id="dsa-refresh-btn">Refresh Telemetry</button>
+            </div>
+            <div id="dsa-mount" class="settings-grid"></div>
+        </section>
+    </main>
+
+    <!-- 3-Second Countdown Overlay -->
+    <div id="countdown-overlay" class="hidden">
+        <div class="countdown-ring">
+            <div id="countdown-number">3</div>
+        </div>
+        <div id="countdown-sub" class="mono" style="letter-spacing:2px;color:var(--accent);">INITIALIZING...</div>
+    </div>
+
+    <!-- Full-Screen Compliment & Confetti Overlay -->
+    <div id="compliment-overlay" class="hidden">
+        <canvas id="confetti-canvas"></canvas>
+        <div class="compliment-banner">
+            <span class="badge solved">PUZZLE CLEARED</span>
+            <h1 id="compliment-title">HYPER-OPTIMAL!</h1>
+            <p id="compliment-sub"></p>
+            <div id="compliment-stats" class="list-stack" style="margin:16px 0;text-align:left;"></div>
+            <button type="button" class="btn btn-primary" id="compliment-continue-btn">Continue Mission</button>
+        </div>
+    </div>
+
+    <!-- Global Modal -->
+    <div id="modal-backdrop" class="modal-backdrop hidden">
+        <div id="modal-box" class="modal-box holo-panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;">
+                <h3 id="modal-title" style="margin:0;">Details</h3>
+                <button type="button" class="btn btn-sm" id="modal-close-btn">Close</button>
+            </div>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Toast Stack & FPS Badge -->
+    <div id="toast-stack"></div>
+    <div id="fps-badge" style="display:none;">60 FPS</div>
+
+    <!-- Frontend Engine Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/scene3d.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/puzzles-core.js"></script>
+    <script src="js/puzzles-easy.js"></script>
+    <script src="js/puzzles-medium.js"></script>
+    <script src="js/puzzles-hard.js"></script>
+    <script src="js/multiplayer.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

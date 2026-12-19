@@ -1,0 +1,283 @@
+/* ==========================================================================
+   AlgoVerse 3D Themes (6 Sci-Fi Cosmic Themes × Light & Dark Modes)
+   Default for new users: Aether NASA-Punk (Light)
+   ========================================================================== */
+
+:root {
+  --font-display: 'Bahnschrift', 'Segoe UI Variable Display', 'DIN Alternate', 'SF Pro Display', system-ui, sans-serif;
+  --font-body: 'Segoe UI Variable Text', 'Segoe UI', 'SF Pro Text', 'Roboto', system-ui, sans-serif;
+  --font-mono: 'Cascadia Code', 'Cascadia Mono', 'Consolas', 'SF Mono', monospace;
+
+  /* Default Aether NASA-Punk (Light) */
+  --bg-base: #e2ebf6;
+  --bg-elevated: rgba(246, 249, 254, 0.80);
+  --bg-panel: rgba(248, 251, 255, 0.86);
+  --bg-card: rgba(255, 255, 255, 0.78);
+  --bg-input: rgba(255, 255, 255, 0.92);
+  --ink-primary: #102033;
+  --ink-secondary: #465b75;
+  --ink-muted: #6c809a;
+
+  --accent: #0891b2;
+  --accent-bright: #06b6d4;
+  --accent-soft: rgba(8, 145, 178, 0.14);
+  --accent-2: #e85d2a;
+  --accent-2-soft: rgba(232, 93, 42, 0.14);
+
+  --success: #0d9488;
+  --success-soft: rgba(13, 148, 136, 0.14);
+  --warning: #d97706;
+  --warning-soft: rgba(217, 119, 6, 0.14);
+  --danger: #dc2626;
+  --danger-soft: rgba(220, 38, 38, 0.14);
+
+  --border-subtle: rgba(16, 32, 51, 0.12);
+  --border-strong: rgba(8, 145, 178, 0.34);
+  --specular: rgba(255, 255, 255, 0.85);
+  --shadow-card: 0 18px 44px rgba(16, 32, 51, 0.10), 0 2px 8px rgba(16, 32, 51, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --shadow-glow: 0 0 28px rgba(6, 182, 212, 0.22);
+  --glass-blur: blur(18px);
+}
+
+/* --- 1. AETHER NASA-PUNK (DARK) --- */
+[data-theme="aether"][data-mode="dark"] {
+  --bg-base: #070d18;
+  --bg-elevated: rgba(14, 24, 42, 0.80);
+  --bg-panel: rgba(16, 28, 48, 0.86);
+  --bg-card: rgba(20, 34, 58, 0.78);
+  --bg-input: rgba(10, 19, 34, 0.90);
+  --ink-primary: #ecf5ff;
+  --ink-secondary: #9bb3cf;
+  --ink-muted: #6c86a6;
+  --accent: #22d3ee;
+  --accent-bright: #67e8f9;
+  --accent-soft: rgba(34, 211, 238, 0.16);
+  --accent-2: #fb923c;
+  --accent-2-soft: rgba(251, 146, 60, 0.16);
+  --border-subtle: rgba(148, 197, 255, 0.16);
+  --border-strong: rgba(34, 211, 238, 0.42);
+  --specular: rgba(148, 224, 255, 0.18);
+  --shadow-card: 0 22px 54px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(148, 224, 255, 0.14);
+  --shadow-glow: 0 0 30px rgba(34, 211, 238, 0.26);
+}
+
+/* --- 2. HELIOS ORBITAL --- */
+[data-theme="helios"][data-mode="light"] {
+  --bg-base: #f5efe6;
+  --bg-elevated: rgba(253, 249, 243, 0.82);
+  --bg-panel: rgba(255, 252, 247, 0.88);
+  --bg-card: rgba(255, 253, 249, 0.82);
+  --bg-input: rgba(255, 255, 255, 0.94);
+  --ink-primary: #271b10;
+  --ink-secondary: #68513c;
+  --ink-muted: #8c735b;
+  --accent: #d97706;
+  --accent-bright: #f59e0b;
+  --accent-soft: rgba(217, 119, 6, 0.14);
+  --accent-2: #0284c7;
+  --accent-2-soft: rgba(2, 132, 199, 0.14);
+  --border-subtle: rgba(68, 42, 16, 0.13);
+  --border-strong: rgba(217, 119, 6, 0.36);
+  --shadow-card: 0 18px 44px rgba(68, 42, 16, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --shadow-glow: 0 0 28px rgba(245, 158, 11, 0.22);
+}
+
+[data-theme="helios"][data-mode="dark"] {
+  --bg-base: #140e08;
+  --bg-elevated: rgba(30, 21, 13, 0.82);
+  --bg-panel: rgba(36, 25, 15, 0.88);
+  --bg-card: rgba(42, 29, 18, 0.80);
+  --bg-input: rgba(22, 15, 9, 0.92);
+  --ink-primary: #fff6ea;
+  --ink-secondary: #d4b898;
+  --ink-muted: #9a7e60;
+  --accent: #fbbf24;
+  --accent-bright: #fcd34d;
+  --accent-soft: rgba(251, 191, 36, 0.16);
+  --accent-2: #38bdf8;
+  --accent-2-soft: rgba(56, 189, 248, 0.16);
+  --border-subtle: rgba(251, 191, 36, 0.16);
+  --border-strong: rgba(251, 191, 36, 0.42);
+  --specular: rgba(253, 224, 150, 0.16);
+  --shadow-card: 0 22px 54px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(251, 191, 36, 0.12);
+  --shadow-glow: 0 0 30px rgba(251, 191, 36, 0.24);
+}
+
+/* --- 3. CRYO EUROPA --- */
+[data-theme="cryo"][data-mode="light"] {
+  --bg-base: #e3f0fb;
+  --bg-elevated: rgba(245, 250, 255, 0.82);
+  --bg-panel: rgba(248, 252, 255, 0.88);
+  --bg-card: rgba(255, 255, 255, 0.80);
+  --bg-input: rgba(255, 255, 255, 0.94);
+  --ink-primary: #0f1e36;
+  --ink-secondary: #3f587d;
+  --ink-muted: #6882a8;
+  --accent: #2563eb;
+  --accent-bright: #3b82f6;
+  --accent-soft: rgba(37, 99, 235, 0.13);
+  --accent-2: #06b6d4;
+  --accent-2-soft: rgba(6, 182, 212, 0.14);
+  --border-subtle: rgba(15, 30, 54, 0.12);
+  --border-strong: rgba(37, 99, 235, 0.34);
+  --shadow-glow: 0 0 28px rgba(59, 130, 246, 0.22);
+}
+
+[data-theme="cryo"][data-mode="dark"] {
+  --bg-base: #060d1c;
+  --bg-elevated: rgba(12, 23, 46, 0.82);
+  --bg-panel: rgba(14, 28, 56, 0.88);
+  --bg-card: rgba(18, 34, 68, 0.80);
+  --bg-input: rgba(8, 16, 34, 0.92);
+  --ink-primary: #eef6ff;
+  --ink-secondary: #9bb8e3;
+  --ink-muted: #6583b3;
+  --accent: #60a5fa;
+  --accent-bright: #93c5fd;
+  --accent-soft: rgba(96, 165, 250, 0.18);
+  --accent-2: #22d3ee;
+  --accent-2-soft: rgba(34, 211, 238, 0.16);
+  --border-subtle: rgba(147, 197, 253, 0.16);
+  --border-strong: rgba(96, 165, 250, 0.42);
+  --specular: rgba(147, 197, 253, 0.16);
+  --shadow-card: 0 22px 54px rgba(0, 0, 0, 0.54), inset 0 1px 0 rgba(147, 197, 253, 0.14);
+  --shadow-glow: 0 0 30px rgba(96, 165, 250, 0.26);
+}
+
+/* --- 4. HYPERION CYBERNETIC --- */
+[data-theme="hyperion"][data-mode="light"] {
+  --bg-base: #e3f2ee;
+  --bg-elevated: rgba(244, 252, 249, 0.82);
+  --bg-panel: rgba(248, 253, 251, 0.88);
+  --bg-card: rgba(255, 255, 255, 0.80);
+  --bg-input: rgba(255, 255, 255, 0.94);
+  --ink-primary: #0d2420;
+  --ink-secondary: #395c54;
+  --ink-muted: #62857c;
+  --accent: #059669;
+  --accent-bright: #10b981;
+  --accent-soft: rgba(5, 150, 105, 0.14);
+  --accent-2: #0ea5e9;
+  --accent-2-soft: rgba(14, 165, 233, 0.14);
+  --border-subtle: rgba(13, 36, 32, 0.12);
+  --border-strong: rgba(5, 150, 105, 0.36);
+  --shadow-glow: 0 0 28px rgba(16, 185, 129, 0.22);
+}
+
+[data-theme="hyperion"][data-mode="dark"] {
+  --bg-base: #061411;
+  --bg-elevated: rgba(10, 29, 25, 0.82);
+  --bg-panel: rgba(13, 35, 30, 0.88);
+  --bg-card: rgba(16, 42, 36, 0.80);
+  --bg-input: rgba(7, 20, 17, 0.92);
+  --ink-primary: #eafff9;
+  --ink-secondary: #98cfc1;
+  --ink-muted: #60998b;
+  --accent: #34d399;
+  --accent-bright: #6ee7b7;
+  --accent-soft: rgba(52, 211, 153, 0.16);
+  --accent-2: #38bdf8;
+  --accent-2-soft: rgba(56, 189, 248, 0.16);
+  --border-subtle: rgba(110, 231, 183, 0.16);
+  --border-strong: rgba(52, 211, 153, 0.42);
+  --specular: rgba(110, 231, 183, 0.16);
+  --shadow-card: 0 22px 54px rgba(0, 0, 0, 0.54), inset 0 1px 0 rgba(110, 231, 183, 0.14);
+  --shadow-glow: 0 0 30px rgba(52, 211, 153, 0.24);
+}
+
+/* --- 5. NEBULA SAKURA --- */
+[data-theme="sakura"][data-mode="light"] {
+  --bg-base: #f5eaf4;
+  --bg-elevated: rgba(253, 247, 253, 0.82);
+  --bg-panel: rgba(255, 250, 255, 0.88);
+  --bg-card: rgba(255, 255, 255, 0.80);
+  --bg-input: rgba(255, 255, 255, 0.94);
+  --ink-primary: #27132c;
+  --ink-secondary: #684470;
+  --ink-muted: #8e6c96;
+  --accent: #c026d3;
+  --accent-bright: #e879f9;
+  --accent-soft: rgba(192, 38, 211, 0.13);
+  --accent-2: #f43f5e;
+  --accent-2-soft: rgba(244, 63, 94, 0.13);
+  --border-subtle: rgba(39, 19, 44, 0.12);
+  --border-strong: rgba(192, 38, 211, 0.34);
+  --shadow-glow: 0 0 28px rgba(217, 70, 239, 0.22);
+}
+
+[data-theme="sakura"][data-mode="dark"] {
+  --bg-base: #150919;
+  --bg-elevated: rgba(31, 14, 38, 0.82);
+  --bg-panel: rgba(38, 17, 46, 0.88);
+  --bg-card: rgba(45, 20, 56, 0.80);
+  --bg-input: rgba(22, 9, 28, 0.92);
+  --ink-primary: #fdf2ff;
+  --ink-secondary: #d8b4e6;
+  --ink-muted: #9f79ad;
+  --accent: #e879f9;
+  --accent-bright: #f0abfc;
+  --accent-soft: rgba(232, 121, 249, 0.16);
+  --accent-2: #fb7185;
+  --accent-2-soft: rgba(251, 113, 133, 0.16);
+  --border-subtle: rgba(240, 171, 252, 0.16);
+  --border-strong: rgba(232, 121, 249, 0.42);
+  --specular: rgba(240, 171, 252, 0.16);
+  --shadow-card: 0 22px 54px rgba(0, 0, 0, 0.54), inset 0 1px 0 rgba(240, 171, 252, 0.14);
+  --shadow-glow: 0 0 30px rgba(232, 121, 249, 0.26);
+}
+
+/* --- 6. OBSIDIAN HORIZON --- */
+[data-theme="obsidian"][data-mode="light"] {
+  --bg-base: #eaeaf8;
+  --bg-elevated: rgba(247, 247, 255, 0.82);
+  --bg-panel: rgba(250, 250, 255, 0.88);
+  --bg-card: rgba(255, 255, 255, 0.80);
+  --bg-input: rgba(255, 255, 255, 0.94);
+  --ink-primary: #141432;
+  --ink-secondary: #484a75;
+  --ink-muted: #70729e;
+  --accent: #6366f1;
+  --accent-bright: #818cf8;
+  --accent-soft: rgba(99, 102, 241, 0.14);
+  --accent-2: #06b6d4;
+  --accent-2-soft: rgba(6, 182, 212, 0.14);
+  --border-subtle: rgba(20, 20, 50, 0.12);
+  --border-strong: rgba(99, 102, 241, 0.34);
+  --shadow-glow: 0 0 28px rgba(99, 102, 241, 0.22);
+}
+
+[data-theme="obsidian"][data-mode="dark"] {
+  --bg-base: #060612;
+  --bg-elevated: rgba(14, 14, 34, 0.82);
+  --bg-panel: rgba(17, 17, 42, 0.88);
+  --bg-card: rgba(21, 21, 52, 0.80);
+  --bg-input: rgba(9, 9, 24, 0.92);
+  --ink-primary: #f1f2ff;
+  --ink-secondary: #a9ace0;
+  --ink-muted: #7376ad;
+  --accent: #818cf8;
+  --accent-bright: #a5b4fc;
+  --accent-soft: rgba(129, 140, 248, 0.18);
+  --accent-2: #22d3ee;
+  --accent-2-soft: rgba(34, 211, 238, 0.16);
+  --border-subtle: rgba(165, 180, 252, 0.16);
+  --border-strong: rgba(129, 140, 248, 0.44);
+  --specular: rgba(165, 180, 252, 0.16);
+  --shadow-card: 0 22px 54px rgba(0, 0, 0, 0.60), inset 0 1px 0 rgba(165, 180, 252, 0.14);
+  --shadow-glow: 0 0 32px rgba(129, 140, 248, 0.28);
+}
+
+/* Optional accessibility & glow overrides */
+body.no-glow {
+  --shadow-glow: none;
+}
+
+body.high-contrast {
+  --border-subtle: var(--ink-secondary);
+  --border-strong: var(--ink-primary);
+}
+
+body.reduced-motion * {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+}

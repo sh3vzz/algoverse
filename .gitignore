@@ -1,0 +1,12 @@
+# Compiled outputs & runtime data
+out/
+out_test/
+data/
+sources.txt
+*.log
+
+# IntelliJ local user state (keep shared .idea project configs tracked)
+.idea/workspace.xml
+.idea/shelf/
+.idea/dataSources/
+.idea/caches/
