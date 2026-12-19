@@ -78,7 +78,7 @@
         tLogin.onclick = () => {
             authMode = 'login';
             tLogin.classList.add('active'); tReg.classList.remove('active');
-            submitBtn.textContent = 'Launch Into Nexus';
+            submitBtn.textContent = 'Enter ALGOVerse';
         };
         tReg.onclick = () => {
             authMode = 'register';
@@ -692,7 +692,7 @@
             <div class="holo-panel panel-pad form-stack">
                 <h4>Gameplay &amp; Accessibility</h4>
                 <div class="form-row"><label>Slow-Time Hint Nudge Delay (sec, 0 = use Puzzle Par Time)</label><input type="number" id="set-nudge" class="input" min="0" max="600" value="${s.hintNudgeSeconds ?? 0}"></div>
-                <label class="checkbox-row"><input type="checkbox" id="set-tags" ${s.showStrategyTags !== false ? 'checked' : ''}><span>Show DSA Strategy Tags During Play</span></label>
+                <label class="checkbox-row"><input type="checkbox" id="set-tags" ${s.showStrategyTags !== false ? 'checked' : ''}><span>Show Puzzle Style Tags During Play</span></label>
                 <label class="checkbox-row"><input type="checkbox" id="set-hc" ${s.highContrast ? 'checked' : ''}><span>High Contrast Accessibility</span></label>
                 <label class="checkbox-row"><input type="checkbox" id="set-compact" ${s.compactHud ? 'checked' : ''}><span>Compact Top HUD</span></label>
                 <label class="checkbox-row"><input type="checkbox" id="set-rm" ${s.reducedMotion ? 'checked' : ''}><span>Reduced Motion</span></label>
@@ -869,7 +869,7 @@
                 </div>
 
                 <div class="holo-panel panel-pad">
-                    <h4>8-Category DSA Mastery</h4>
+                    <h4>Puzzle Skill Mastery</h4>
                     <div class="list-stack" style="margin:10px 0 14px;">
                         ${Object.keys(mastery).map(k => {
                             const m = mastery[k];
@@ -941,7 +941,7 @@
                         <button type="button" class="btn btn-primary btn-sm" id="fr-send-btn">Send Request</button>
                     </div>
                     <div class="form-row" style="margin-top:12px;">
-                        <label>Search Any Profile (Trie Prefix Search)</label>
+                        <label>Search Any Profile</label>
                         <input type="search" id="fr-search-input" class="input" placeholder="Type callsign prefix...">
                     </div>
                     <div id="fr-search-results" class="list-stack" style="margin-top:10px;">
@@ -1057,16 +1057,16 @@
         try {
             const m = await Api.getDsaMetrics();
             const cards = [
-                { name: 'CustomHashMap<UserId, User>', val: `${m.usersMapSize} entries`, sub: `${m.usersMapBuckets} buckets · Load factor ${m.usersMapLoadFactor} · O(1) avg lookup` },
-                { name: 'CustomAVLTree<ScoreKey, UserId>', val: `${m.avlSize} ranked`, sub: `Balanced height h = ${m.avlHeight} · O(log n) global rank queries` },
-                { name: 'CustomTrie (Operative & Puzzle Index)', val: `${m.trieWords} keys`, sub: `O(L + k) prefix search for friend lookup & puzzle filter` },
-                { name: 'CustomGraph<UserId> (Social Network)', val: `${m.friendGraphVertices}V / ${m.friendGraphEdges}E`, sub: `Undirected adjacency list + BFS distance-2 mutual suggestions` },
-                { name: 'CustomQueue & CustomMaxHeap (Rooms)', val: `${m.activeRooms} rooms`, sub: `O(1) circular skip-queue rotation & O(1) peak leading player` },
-                { name: 'CustomDisjointSet, Stack, MinHeap & MergeSort', val: `${m.puzzlesIndexed} puzzles`, sub: `Zero java.util collections used for core algorithms & leaderboards` }
+                { name: 'Registered Players', val: `${m.usersMapSize} players`, sub: `Permanent accounts currently active across AlgoVerse` },
+                { name: 'Ranked Competitors', val: `${m.avlSize} ranked`, sub: `Players competing on the global speed & score leaderboard` },
+                { name: 'Searchable Directory', val: `${m.trieWords} entries`, sub: `Instant lookup index for players and puzzles` },
+                { name: 'Friend Network', val: `${m.friendGraphVertices} players / ${m.friendGraphEdges} links`, sub: `Connected friends and mutual player suggestions` },
+                { name: 'Active Match Rooms', val: `${m.activeRooms} rooms`, sub: `Live competitive multiplayer races in progress` },
+                { name: 'Puzzle Collection', val: `${m.puzzlesIndexed} puzzles`, sub: `Easy, Medium, and Hard challenges ready to play` }
             ];
             mount.innerHTML = cards.map(c => `
                 <div class="holo-panel panel-pad">
-                    <span class="badge">LIVE DSA STRUCTURE</span>
+                    <span class="badge">LIVE STATS</span>
                     <h4 style="margin:8px 0 4px;">${c.name}</h4>
                     <div class="val mono" style="font-size:1.5rem;font-weight:800;color:var(--accent);margin:6px 0;">${c.val}</div>
                     <p class="subtitle">${c.sub}</p>

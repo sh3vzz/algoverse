@@ -25,7 +25,7 @@
     const COMPLIMENTS = [
         { title: 'HYPER-OPTIMAL!', sub: 'Your algorithmic intuition locked straight onto the invariant.' },
         { title: 'ORBITAL PRECISION!', sub: 'Complexity crushed with aerospace efficiency.' },
-        { title: 'QUANTUM LEAP!', sub: 'Zero wasted states — pure O(1) clarity!' },
+        { title: 'QUANTUM LEAP!', sub: 'Zero wasted moves — pure clarity!' },
         { title: 'NEXUS ARCHITECT!', sub: 'Levitin himself would salute that deduction.' },
         { title: 'STELLAR SOLVE!', sub: 'Fast execution, crisp reasoning, stellar telemetry!' }
     ];

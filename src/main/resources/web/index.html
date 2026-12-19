@@ -40,7 +40,7 @@
                         <span>Open Profile</span><span class="badge">XP</span>
                     </button>
                     <button type="button" class="dropdown-item" data-nav="slide-dsa">
-                        <span>DSA Telemetry</span><span class="badge">O(n)</span>
+                        <span>Game Stats</span><span class="badge">LIVE</span>
                     </button>
                     <button type="button" class="dropdown-item" id="btn-logout">
                         <span>Sign Out</span><span class="badge hard">EXIT</span>
@@ -97,15 +97,12 @@
         <section id="slide-auth" class="slide active">
             <div class="auth-shell">
                 <div class="holo-panel panel-pad auth-hero">
-                    <span class="badge">LEVITIN ALGORITHMIC PUZZLES · #1–#30 (PP. 32–39)</span>
-                    <h1>ALGOVerse Nexus</h1>
-                    <p class="subtitle">
-                        Command 30 classic algorithmic puzzles in a minimalist NASA-punk 3D arena.
-                        Train Solo with adaptive telemetry, or race non-friend operatives in real-time Multiplayer Rooms.
-                    </p>
+                    <span class="badge">30 ALGORITHMIC PUZZLES</span>
+                    <h1>ALGOVerse</h1>
+                    <p class="subtitle">Think sharp. Solve fast. Outrace the cosmos.</p>
                     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:18px;">
                         <div class="stat-tile"><div class="val">30</div><div class="lbl">Algorithmic Puzzles</div></div>
-                        <div class="stat-tile"><div class="val">12</div><div class="lbl">Custom DSA Engines</div></div>
+                        <div class="stat-tile"><div class="val">3</div><div class="lbl">Difficulty Tiers</div></div>
                         <div class="stat-tile"><div class="val">32</div><div class="lbl">Audio Soundtracks</div></div>
                         <div class="stat-tile"><div class="val">6x2</div><div class="lbl">3D Light/Dark Themes</div></div>
                     </div>
@@ -130,7 +127,7 @@
                             <span>Stay signed in on this browser (uncheck to run multiple accounts in separate tabs)</span>
                         </label>
                         <div id="auth-error" style="color:var(--danger);font-size:0.84rem;min-height:18px;"></div>
-                        <button type="submit" class="btn btn-primary" id="auth-submit-btn">Launch Into Nexus</button>
+                        <button type="submit" class="btn btn-primary" id="auth-submit-btn">Enter ALGOVerse</button>
                     </form>
                 </div>
             </div>
@@ -198,7 +195,7 @@
                     <button type="button" class="chip" data-diff="SOLVED">Solved</button>
                     <button type="button" class="chip" data-diff="SAVED">In Progress</button>
                 </div>
-                <input type="search" id="solo-search-input" class="input" style="max-width:260px;" placeholder="Filter by title, #id, or DSA tag...">
+                <input type="search" id="solo-search-input" class="input" style="max-width:260px;" placeholder="Filter by title, #id, or puzzle style...">
             </div>
 
             <div id="solo-puzzle-grid" class="puzzle-grid"></div>
@@ -467,7 +464,7 @@
                 <div class="slide-title-group">
                     <button type="button" class="btn btn-sm" data-back="slide-hub">&larr; Command Hub</button>
                     <h2 style="margin-top:6px;">Friends &amp; Operative Directory</h2>
-                    <p class="subtitle">Add friends by ID/username or inspect any random operative's public dossier via Trie prefix search.</p>
+                    <p class="subtitle">Add friends by ID/username or inspect any player's public profile with instant search.</p>
                 </div>
             </div>
             <div id="friends-mount" class="two-col"></div>
@@ -479,7 +476,7 @@
                 <div class="slide-title-group">
                     <button type="button" class="btn btn-sm" data-back="slide-hub">&larr; Command Hub</button>
                     <h2 style="margin-top:6px;">Scoreboard &amp; Global Leaderboards</h2>
-                    <p class="subtitle">Click any username to open their public profile. Powered by custom AVL Tree &amp; MergeSort.</p>
+                    <p class="subtitle">Click any username to open their public profile. Ranked by score, speed, and solved puzzles.</p>
                 </div>
             </div>
             <div id="leaderboard-mount" class="two-col"></div>
@@ -490,10 +487,10 @@
             <div class="slide-header">
                 <div class="slide-title-group">
                     <button type="button" class="btn btn-sm" data-back="slide-hub">&larr; Command Hub</button>
-                    <h2 style="margin-top:6px;">DSA Engine Telemetry</h2>
-                    <p class="subtitle">Live metrics from the 12 zero-dependency custom data structures powering AlgoVerse.</p>
+                    <h2 style="margin-top:6px;">Live Game Stats</h2>
+                    <p class="subtitle">Real-time snapshots of players, rankings, puzzles, and active rooms in AlgoVerse.</p>
                 </div>
-                <button type="button" class="btn btn-sm" id="dsa-refresh-btn">Refresh Telemetry</button>
+                <button type="button" class="btn btn-sm" id="dsa-refresh-btn">Refresh Stats</button>
             </div>
             <div id="dsa-mount" class="settings-grid"></div>
         </section>
