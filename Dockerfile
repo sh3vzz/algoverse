@@ -1,5 +1,5 @@
 # Multi-stage build for AlgoVerse (pure Java 17+, zero external dependencies)
-# Works on Render Free Docker Web Service and Hugging Face Spaces (Docker Space)
+# Tuned for low-memory free Docker hosts (e.g. Back4app Containers 256 MB RAM, Render 512 MB RAM)
 
 FROM eclipse-temurin:17-jdk-alpine AS build
 WORKDIR /app
@@ -21,9 +21,9 @@ COPY --from=build /app/src/main/resources/web ./src/main/resources/web
 
 RUN mkdir -p /app/data && chmod 777 /app/data
 
-ENV PORT=7860
+ENV PORT=8080
 ENV DATA_DIR=/app/data
 
-EXPOSE 7860 8080 10000
+EXPOSE 8080
 
-CMD ["sh", "-c", "exec java -Xmx384m -cp out com.algoverse.Main ${PORT:-7860}"]
+CMD ["sh", "-c", "exec java -XX:+UseContainerSupport -XX:+UseSerialGC -Xmx160m -XX:MaxMetaspaceSize=64m -cp out com.algoverse.Main ${PORT:-8080}"]
