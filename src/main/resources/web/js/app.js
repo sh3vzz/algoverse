@@ -736,16 +736,30 @@
                 preview();
             };
         });
-        document.getElementById('set-mode-light').onclick = () => { s.colorMode = 'light'; UI.applySettings(s); renderSettingsSlide(); };
-        document.getElementById('set-mode-dark').onclick = () => { s.colorMode = 'dark'; UI.applySettings(s); renderSettingsSlide(); };
+        const lightBtn = document.getElementById('set-mode-light');
+        const darkBtn = document.getElementById('set-mode-dark');
+        const syncModeButtons = () => {
+            lightBtn.classList.toggle('btn-primary', s.colorMode !== 'dark');
+            darkBtn.classList.toggle('btn-primary', s.colorMode === 'dark');
+        };
+        lightBtn.onclick = () => { s.colorMode = 'light'; syncModeButtons(); preview(); };
+        darkBtn.onclick = () => { s.colorMode = 'dark'; syncModeButtons(); preview(); };
 
-        document.getElementById('settings-save-btn').onclick = async () => {
+        const saveBtn = document.getElementById('settings-save-btn');
+        saveBtn.onclick = async () => {
             preview();
+            saveBtn.disabled = true;
             try {
                 const res = await Api.updateSettings(s);
                 setUser(res.user);
+                Object.assign(s, (res.user && res.user.settings) || {});
+                syncModeButtons();
                 UI.showToast('Settings saved to permanent profile!', 'success');
-            } catch (e) { UI.showToast(e.message, 'error'); }
+            } catch (e) {
+                UI.showToast(e.message, 'error');
+            } finally {
+                saveBtn.disabled = false;
+            }
         };
     }
 

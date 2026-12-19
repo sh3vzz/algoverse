@@ -428,6 +428,31 @@ public class AlgoVerseTest {
             check(pzRes.statusCode() == 200 && ((List<?>) JsonUtil.parseObject(pzRes.body()).get("puzzles")).size() == 30,
                     "GET /api/puzzles returns 30 puzzles");
 
+            String settingsBody = "{\"settings\":{\"theme\":\"helios\",\"colorMode\":\"dark\",\"masterVolume\":0.35,"
+                    + "\"musicVolume\":0.2,\"sfxVolume\":0.5,\"musicEnabled\":false,\"sfxEnabled\":false,\"muted\":true}}";
+            HttpResponse<String> setRes = http.send(HttpRequest.newBuilder(URI.create(base + "/api/settings"))
+                    .header("Authorization", "Bearer " + token)
+                    .header("Content-Type", "application/json")
+                    .PUT(HttpRequest.BodyPublishers.ofString(settingsBody))
+                    .build(), HttpResponse.BodyHandlers.ofString());
+            check(setRes.statusCode() == 200, "PUT /api/settings -> 200");
+
+            HttpResponse<String> meRes = http.send(HttpRequest.newBuilder(URI.create(base + "/api/auth/me"))
+                    .header("Authorization", "Bearer " + token)
+                    .GET().build(), HttpResponse.BodyHandlers.ofString());
+            check(meRes.statusCode() == 200, "GET /api/auth/me -> 200");
+            Map<String, Object> savedSettings = JsonUtil.asMap(
+                    JsonUtil.asMap(JsonUtil.parseObject(meRes.body()).get("user")).get("settings"));
+            check("helios".equals(JsonUtil.str(savedSettings, "theme", ""))
+                    && "dark".equals(JsonUtil.str(savedSettings, "colorMode", ""))
+                    && Math.abs(((Number) savedSettings.get("masterVolume")).doubleValue() - 0.35) < 0.001
+                    && Math.abs(((Number) savedSettings.get("musicVolume")).doubleValue() - 0.2) < 0.001
+                    && Math.abs(((Number) savedSettings.get("sfxVolume")).doubleValue() - 0.5) < 0.001
+                    && Boolean.FALSE.equals(savedSettings.get("musicEnabled"))
+                    && Boolean.FALSE.equals(savedSettings.get("sfxEnabled"))
+                    && Boolean.TRUE.equals(savedSettings.get("muted")),
+                    "PUT /api/settings persisted theme, colorMode and audio settings");
+
             HttpResponse<String> crRoom = http.send(HttpRequest.newBuilder(URI.create(base + "/api/rooms"))
                     .header("Authorization", "Bearer " + token)
                     .header("Content-Type", "application/json")
